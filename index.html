@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Despertar do Desejo — Laio &amp; Amanda 🔥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0405;
+    --bg2:#150a0c;
+    --bg3:#1d0f12;
+    --crimson:#c9184a;
+    --flame:#e5383b;
+    --ember:#ff754c;
+    --gold:#d4a853;
+    --gold-light:#f2d492;
+    --rose:#ffccd5;
+    --cream:#f7e8dc;
+    --muted:#b89a92;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --body:'Lora', Georgia, serif;
+    --script:'Great Vibes', 'Segoe Script', cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  body{
+    background:
+      radial-gradient(ellipse 90% 50% at 50% -5%, rgba(201,24,74,.22), transparent 60%),
+      radial-gradient(ellipse 70% 40% at 80% 110%, rgba(255,117,76,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 30%, var(--bg3) 55%, var(--bg2) 80%, var(--bg) 100%);
+    color:var(--cream);
+    font-family:var(--body);
+    font-size:clamp(1rem, .4vw + .87rem, 1.18rem);
+    line-height:1.92;
+    overflow-x:hidden;
+    min-height:100vh;
+    min-height:100svh;
+  }
+  ::selection{background:var(--crimson);color:#fff;}
+
+  /* ===== Barras e fundos ===== */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--gold),var(--flame),var(--ember));
+    z-index:1000;box-shadow:0 0 12px rgba(229,56,59,.8);
+    transition:width .1s linear;
+  }
+  #embers{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;}
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+
+  /* ===== HERO ===== */
+  header{
+    position:relative;z-index:2;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:4rem 1.5rem 6rem;
+  }
+  .over{
+    font-family:var(--script);
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--gold-light);
+    letter-spacing:.06em;
+    opacity:0;animation:fadeUp 1.2s .2s ease forwards;
+  }
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.45rem,8.5vw,6.5rem);
+    line-height:1.08;
+    margin:.6rem 0 1.2rem;
+    overflow-wrap:break-word;
+    background:linear-gradient(120deg,var(--gold-light) 10%, var(--flame) 45%, var(--gold) 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(229,56,59,.25);
+    opacity:0;animation:fadeUp 1.2s .5s ease forwards;
+  }
+  .subtitle{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.2rem,2.6vw,1.7rem);
+    color:var(--rose);max-width:44rem;
+    opacity:0;animation:fadeUp 1.2s .8s ease forwards;
+  }
+  .names{
+    margin-top:2.6rem;display:flex;align-items:center;gap:1.2rem;
+    opacity:0;animation:fadeUp 1.2s 1.1s ease forwards;
+  }
+  .names .n{
+    font-family:var(--script);font-size:clamp(2.2rem,5vw,3.2rem);
+    color:var(--cream);
+  }
+  .names .amp{
+    width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:1.5rem;
+    background:linear-gradient(140deg,var(--flame),var(--crimson));
+    color:#fff;box-shadow:0 0 26px rgba(229,56,59,.55);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .flame-line{
+    margin-top:3.2rem;font-size:2rem;letter-spacing:1.4rem;padding-left:1.4rem;
+    opacity:0;animation:fadeUp 1.2s 1.4s ease forwards;
+  }
+  .flame-line span{display:inline-block;animation:flicker 2.4s ease-in-out infinite;}
+  .flame-line span:nth-child(2){animation-delay:.4s;}
+  .flame-line span:nth-child(3){animation-delay:.8s;}
+  .scroll-hint{
+    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+    color:var(--muted);font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  .scroll-hint::after{
+    content:"";display:block;width:1px;height:34px;margin:10px auto 0;
+    background:linear-gradient(180deg,var(--gold),transparent);
+  }
+
+  /* ===== Capítulos ===== */
+  main{position:relative;z-index:2;}
+  section.chapter{
+    max-width:820px;margin:0 auto;
+    padding:5.5rem 1.6rem 4rem;
+    opacity:0;transform:translateY(40px);
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  section.chapter.visible{opacity:1;transform:none;}
+  .ch-label{
+    font-family:var(--script);
+    font-size:clamp(1.6rem,3.4vw,2.2rem);
+    color:var(--gold);
+    text-align:center;
+  }
+  .ch-title{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(2rem,4.6vw,3.1rem);
+    text-align:center;line-height:1.15;
+    color:var(--cream);
+    margin:.4rem 0 .9rem;
+  }
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:.9rem;
+    margin:0 auto 3.2rem;max-width:420px;
+  }
+  .divider::before,.divider::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .divider::after{background:linear-gradient(90deg,var(--gold),transparent);}
+  .divider span{font-size:1.3rem;filter:drop-shadow(0 0 8px rgba(229,56,59,.6));}
+
+  p{margin-bottom:1.5rem;text-align:justify;text-justify:inter-word;}
+  p.lead::first-letter{
+    font-family:var(--serif);
+    font-size:3.6em;float:left;line-height:.82;
+    padding:.08em .14em 0 0;
+    color:var(--flame);
+    text-shadow:0 0 22px rgba(229,56,59,.5);
+  }
+  em{color:var(--gold-light);font-style:italic;}
+  strong{color:var(--rose);font-weight:600;}
+
+  /* falas */
+  .fala{
+    font-style:italic;color:var(--rose);
+    padding-left:1.4rem;margin:1.6rem 0;
+    border-left:2px solid var(--gold);
+    text-align:left;
+  }
+  .fala .quem{
+    display:block;font-style:normal;font-family:var(--script);
+    font-size:1.5rem;color:var(--gold-light);margin-bottom:.15rem;
+  }
+
+  /* cartões de princípio */
+  .principio{
+    background:linear-gradient(140deg,rgba(201,24,74,.13),rgba(212,168,83,.07));
+    border:1px solid rgba(212,168,83,.35);
+    border-radius:14px;
+    padding:1.4rem 1.6rem;
+    margin:2.2rem 0;
+    box-shadow:0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(242,212,146,.15);
+    position:relative;
+  }
+  .principio::before{
+    content:"🔥";
+    position:absolute;top:-16px;left:22px;
+    font-size:1.35rem;
+    background:var(--bg2);
+    padding:0 8px;
+    filter:drop-shadow(0 0 8px rgba(229,56,59,.7));
+  }
+  .principio h3{
+    font-family:var(--serif);font-weight:600;
+    font-size:1.45rem;color:var(--gold-light);
+    margin-bottom:.55rem;letter-spacing:.02em;
+  }
+  .principio ul{list-style:none;margin-top:.4rem;}
+  .principio li{
+    padding-left:1.7rem;position:relative;margin-bottom:.55rem;
+    text-align:left;font-size:1.04rem;color:var(--cream);
+  }
+  .principio li::before{content:"✦";position:absolute;left:0;color:var(--flame);}
+
+  /* citação em destaque */
+  blockquote{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.35rem,3vw,1.7rem);
+    line-height:1.5;color:var(--gold-light);
+    text-align:center;
+    margin:2.8rem auto;max-width:620px;
+    position:relative;padding:0 1rem;
+  }
+  blockquote::before,blockquote::after{
+    content:"❝";color:var(--flame);font-size:1.6rem;
+    display:block;text-align:center;opacity:.85;
+  }
+  blockquote::after{content:"❞";}
+
+  /* cenas/quadros sensoriais */
+  .cena{
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(229,56,59,.28);
+    border-radius:16px;
+    padding:1.8rem 1.9rem;margin:2.4rem 0;
+    box-shadow:0 14px 40px rgba(0,0,0,.4);
+  }
+  .cena .rotulo{
+    font-family:var(--script);font-size:1.7rem;color:var(--flame);
+    display:block;margin-bottom:.8rem;text-align:center;
+  }
+
+  /* fim */
+  .fim{
+    text-align:center;padding:5rem 1.5rem 7rem;position:relative;z-index:2;
+  }
+  .fim .r{
+    font-family:var(--script);
+    font-size:clamp(3.4rem,8vw,5.5rem);
+    background:linear-gradient(120deg,var(--gold-light),var(--flame),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .fim .assinatura{
+    margin-top:1.4rem;color:var(--muted);font-style:italic;
+    font-family:var(--serif);font-size:1.25rem;
+  }
+  footer{
+    text-align:center;color:var(--muted);
+    font-size:.9rem;padding:0 1rem 3rem;position:relative;z-index:2;
+  }
+  footer .cor{color:var(--flame);animation:pulse 2s infinite;display:inline-block;}
+
+  /* ===== animações ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+  @keyframes flicker{
+    0%,100%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 6px rgba(229,56,59,.8));}
+    50%{transform:scale(1.18) rotate(3deg);filter:drop-shadow(0 0 14px rgba(255,117,76,.95));}
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(229,56,59,.45);}
+    50%{transform:scale(1.08);box-shadow:0 0 34px rgba(229,56,59,.75);}
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+  }
+
+  /* ===================== RESPONSIVIDADE ===================== */
+
+  /* Telas muito largas — respiro extra */
+  @media (min-width:1600px){
+    section.chapter{max-width:880px;padding:6.5rem 2rem 5rem;}
+    blockquote{max-width:680px;}
+  }
+
+  /* Tablets landscape / laptops pequenos */
+  @media (max-width:1024px){
+    section.chapter{padding:4.8rem 2rem 3.6rem;}
+    .cena{padding:1.6rem 1.5rem;}
+    .principio{padding:1.35rem 1.45rem;}
+  }
+
+  /* Tablets portrait / celulares grandes */
+  @media (max-width:768px){
+    header{padding:3.5rem 1.4rem 5.5rem;}
+    .names{gap:1rem;margin-top:2.2rem;}
+    .flame-line{margin-top:2.6rem;font-size:1.8rem;letter-spacing:1rem;padding-left:1rem;}
+    section.chapter{padding:4rem 1.4rem 3.2rem;}
+    .divider{margin-bottom:2.6rem;}
+    .principio{padding:1.3rem 1.3rem;}
+    .principio h3{font-size:1.35rem;}
+    .principio li{font-size:1rem;}
+    .cena{padding:1.5rem 1.3rem;border-radius:14px;}
+    .cena .rotulo{font-size:1.5rem;}
+    .fim{padding:4rem 1.4rem 6rem;}
+  }
+
+  /* Celulares */
+  @media (max-width:600px){
+    body{line-height:1.85;}
+    p{text-align:left;overflow-wrap:break-word;}
+    header{padding:3rem 1.2rem 5rem;}
+    section.chapter{padding:3.4rem 1.15rem 2.8rem;}
+    p.lead::first-letter{font-size:2.9em;padding:.06em .1em 0 0;}
+    .fala{padding-left:1rem;margin:1.3rem 0;}
+    .fala .quem{font-size:1.35rem;}
+    .principio{padding:1.15rem 1.05rem;margin:2.1rem 0;border-radius:12px;}
+    .principio::before{left:16px;top:-14px;font-size:1.2rem;}
+    .principio li{padding-left:1.5rem;font-size:.98rem;}
+    .cena{padding:1.3rem 1.05rem;margin:2rem 0;}
+    blockquote{margin:2.2rem auto;padding:0 .6rem;}
+    .names{gap:.8rem;margin-top:1.8rem;}
+    .names .amp{width:40px;height:40px;font-size:1.15rem;box-shadow:0 0 18px rgba(229,56,59,.5);}
+    .flame-line{letter-spacing:.7rem;padding-left:.7rem;font-size:1.6rem;}
+    .scroll-hint{font-size:.72rem;letter-spacing:.28em;bottom:1.4rem;}
+    .divider{margin-bottom:2.2rem;}
+    .fim{padding:3.5rem 1.2rem 5rem;}
+    .fim .assinatura{font-size:1.05rem;}
+    footer{font-size:.82rem;padding-bottom:2.5rem;}
+  }
+
+  /* Celulares pequenos */
+  @media (max-width:400px){
+    .over{font-size:1.55rem;}
+    h1.title{font-size:2.3rem;}
+    .subtitle{font-size:1.05rem;}
+    .names .n{font-size:1.9rem;}
+    .names .amp{width:34px;height:34px;font-size:1rem;}
+    .ch-label{font-size:1.5rem;}
+    .ch-title{font-size:1.8rem;}
+    .flame-line{font-size:1.45rem;letter-spacing:.5rem;padding-left:.5rem;}
+    .cena{padding:1.1rem .9rem;}
+    .principio{padding:1rem .9rem;}
+    .principio li{font-size:.94rem;}
+    .divider{max-width:290px;gap:.6rem;}
+    .fim .r{font-size:3rem;}
+  }
+
+  /* Celular na horizontal (altura baixa) */
+  @media (max-height:480px) and (orientation:landscape){
+    header{min-height:auto;padding:2.4rem 1rem 2.8rem;}
+    .flame-line{margin-top:1.2rem;font-size:1.4rem;letter-spacing:.6rem;padding-left:.6rem;}
+    .names{margin-top:1.2rem;}
+    .names .amp{width:34px;height:34px;font-size:1rem;}
+    .scroll-hint{display:none;}
+    section.chapter{padding:2.5rem 1.6rem 2rem;}
+    .divider{margin-bottom:1.8rem;}
+    .fim{padding:2.5rem 1rem 3rem;}
+  }
+
+  /* Acessibilidade — quem prefere menos movimento */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+    html{scroll-behavior:auto;}
+    section.chapter{opacity:1;transform:none;}
+    .over,h1.title,.subtitle,.names,.flame-line{opacity:1;}
+  }
+
+  /* Impressão */
+  @media print{
+    #embers,.vignette,#progress,.scroll-hint{display:none;}
+    body{background:#fff;color:#1a1a1a;font-size:11pt;}
+    section.chapter{opacity:1;transform:none;max-width:100%;padding:1.5rem 0;}
+    h1.title{-webkit-text-fill-color:#7a0f22;color:#7a0f22;}
+    .over,.ch-label,.fim .r{-webkit-text-fill-color:#a06a2c;color:#a06a2c;}
+    .principio,.cena{box-shadow:none;break-inside:avoid;}
+    p.lead::first-letter{-webkit-text-fill-color:#c9184a;color:#c9184a;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<canvas id="embers"></canvas>
+<div class="vignette"></div>
+
+<!-- ==================== HERO ==================== -->
+<header>
+  <div class="over">um conto de reconstrução &amp; paixão</div>
+  <h1 class="title">O Despertar<br>do Desejo</h1>
+  <p class="subtitle">Como salvar um casamento sem sexo se tornando o homem que ela não resiste 🔥❤️</p>
+  <div class="names">
+    <span class="n">Laio</span>
+    <span class="amp">&amp;</span>
+    <span class="n">Amanda</span>
+  </div>
+  <div class="flame-line"><span>🔥</span><span>💋</span><span>🔥</span></div>
+  <div class="scroll-hint">comece a ler</div>
+</header>
+
+<main>
+
+<!-- ==================== CAP 1 ==================== -->
+<section class="chapter">
+  <div class="ch-label">Capítulo I</div>
+  <h2 class="ch-title">O Peso dos Quinze Anos 💭</h2>
+  <div class="divider"><span>🌹</span></div>
+
+  <p class="lead">Quinze anos de casamento. Para Laio, esse número ecoava como um peso no peito toda noite, deitado ao lado de Amanda 🌙. O amor estava lá, profundo e inabalável ❤️, mas a intimidade havia morrido, sufocada por anos de ressentimento silencioso e desconexão. A cama que antes era um campo de batalha de suspiros e suor agora era uma terra gelada de costas viradas ❄️.</p>
+
+  <p>Naquela noite, em vez de tentar mais uma vez tocar Amanda e ser rejeitado, ele sentou na sala, no escuro, e fez uma promessa a si mesmo 🕯️. Ele iria <strong>eliminar os contratos secretos</strong>. Por anos, ele lavou a louça, comprou flores e preparou o jantar secretamente esperando sexo em troca 🤫. Amanda não era burra; ela sentia a cobrança no ar e se retria, sentindo-se como uma máquina de vendas automáticas que ele tentava manipular com fichas de bondade.</p>
+
+  <p>Laio se preparou para um experimento de 30 dias: doaria generosamente, sem esperar absolutamente nada em troca ✨. Ele também decidiu concentrar-se no que controlava. Não podia forçar o desejo dela, mas poderia se tornar um homem desejável 💪. Toda a energia desesperada que ele gastava implorando por atenção foi redirecionada para sua missão profissional, para o ferro da academia 🏋️ e para seu propósito. Ele marcou um exame de sangue; descobriu que a baixa testosterona era a assassina silenciosa de sua virilidade e começou a otimizar seus níveis 🧬.</p>
+
+  <div class="principio">
+    <h3>Elimine os contratos secretos 🔥</h3>
+    <ul>
+      <li>Contratos secretos são quando você faz algo de bom e espera sexo em troca, secretamente.</li>
+      <li>Sempre que pensar <em>"Fiz isso para que ela me desejasse"</em>, perceba e apague esse pensamento imediatamente 🧹.</li>
+      <li>Realize um experimento de 30 dias no qual você doa generosamente sem esperar nada em troca.</li>
+      <li>Observe como o comportamento dela muda quando ela deixa de se sentir como uma máquina de venda automática que você está tentando manipular.</li>
+    </ul>
+  </div>
+
+  <div class="principio">
+    <h3>Concentre-se no que você controla ✨</h3>
+    <ul>
+      <li>Você não pode forçar o desejo dela, mas pode se tornar um homem desejável.</li>
+      <li>Redirecione toda a energia para sua missão, seu corpo e seu propósito por 30 dias 🏋️ e observe a percepção dela mudar.</li>
+      <li>Pratique a independência em relação aos resultados, afirmando <em>"a resposta dela não define o meu valor"</em> antes de cada momento íntimo 💭.</li>
+      <li>Elimine qualquer suspiro, mau humor ou silêncio gélido após uma rejeição — um homem que se mantém firme sem buscar recompensa é raro e atraente 😌.</li>
+    </ul>
+  </div>
+
+  <blockquote>A resposta dela não define o meu valor ✨</blockquote>
+</section>
+
+<!-- ==================== CAP 2 ==================== -->
+<section class="chapter">
+  <div class="ch-label">Capítulo II</div>
+  <h2 class="ch-title">A Virada 🌙</h2>
+  <div class="divider"><span>💋</span></div>
+
+  <p class="lead">A mudança mais difícil foi o contato físico 🤲. Pelas próximas duas semanas completas, Laio iniciou o toque sem qualquer intensificação. Passava a mão no cabelo de Amanda enquanto ela lia 📖, dava um beijo na testa ao sair para o trabalho, abraçava-a por trás enquanto ela cozinhava e logo soltava. Quando o pensamento intrusivo surgia — <em>"Fiz isso para que ela me desejasse"</em> — ele o percebia e o apagava imediatamente. A segurança no sistema nervoso de Amanda começou a se restabelecer. Pela primeira vez em anos, ela não se enrijeceu ao senti-lo por perto 🕊️.</p>
+
+  <p>À noite, Laio mudou a tática. Parou de pedir sexo 🚫. Implorar é repugnante e minava o desejo dela. Em vez disso, apenas a convidava para entrar em sua vida:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😌</span>
+    — Vou para a cama. Junte-se a mim se quiser.
+  </div>
+
+  <p>Depois, ia sem ela e dormia em paz 😴. Certa noite, Amanda o rejeitou mais uma vez, como um reflexo condicionado. Laio apenas sorriu, respirou fundo e disse:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🙂</span>
+    — Sem problemas.
+  </div>
+
+  <p>Voltou para a sala, pegou um livro 📖 e retornou à sua missão sem um suspiro sequer. Um homem que se mantém firme, sem buscar recompensa, é raro. E extremamente atraente 🔥.</p>
+
+  <div class="principio">
+    <h3>Pare de pedir sexo, comece a convidá-la para entrar na sua vida 💫</h3>
+    <ul>
+      <li>Implorar é repugnante. Pedir sexo todas as noites é sinal de fraqueza e mina o desejo dela.</li>
+      <li>Inicie o contato físico sem intensificação por duas semanas completas para restabelecer a segurança em seu sistema nervoso.</li>
+      <li>Use o convite: <em>"Vou para a cama. Junte-se a mim se quiser."</em> Depois, vá sem ela e durma em paz 🌙.</li>
+      <li>Quando ela te rejeitar, diga <em>"sem problemas"</em> com um sorriso e volte à sua missão sem um suspiro sequer 🙂.</li>
+    </ul>
+  </div>
+
+  <p>A verdade precisava ser dita 💬. A maioria dos maridos evita essa conversa por medo, mas Laio a agendou para as 14h de uma terça-feira 🗓️. O cortisol de ambos estava naturalmente mais baixo, longe do pico da manhã e da exaustão de sexta-feira. As defesas dela estariam baixas.</p>
+
+  <p>Sentados no sofá, Laio a olhou com amor, não com raiva ❤️:</p>
+
+  <div class="fala">
+    <span class="quem">Laio ❤️‍🔥</span>
+    — Eu te amo. Não vou embora. Mas também não vou ficar para sempre num casamento sem sexo.
+  </div>
+
+  <p>E calou-se. Amanda começou a chorar, a falar de seu esgotamento, de como se sentia um objeto 😢. Laio não a defendeu, não explicou. Apenas ouviu por uma hora inteira, segurando sua mão 🤲.</p>
+
+  <p>A virada final aconteceu quando Laio demonstrou estar disposto a perder o casamento para salvá-lo ⚖️. Após a conversa, a dinâmica ainda oscilava. Laio definiu claramente seus pontos inegociáveis. E, numa quarta-feira, sem raiva, apenas com clareza e autoestima, fez as malas 🧳:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🕊️</span>
+    — Vou ficar três noites em um hotel. Preciso de espaço para organizar meus pensamentos sobre o que é inegociável para mim na vida.
+  </div>
+
+  <p>Amanda ficou paralisada. Por três noites, ela sentou-se no silêncio de como era a vida sem ele como o pilar da família 🏠. A ausência da cobrança e a presença da perda real a atingiram como um raio ⚡. Laio se tornou o homem que chamava a atenção de outras mulheres, com sua postura inabalável e sua missão convincente. Amanda se perguntou, com o coração apertado de uma paixão adormecida, se conseguiria acompanhá-lo 💭.</p>
+
+  <blockquote>Esteja disposto a perder o casamento para salvá-lo ⚖️</blockquote>
+
+  <p>Quando Laio retornou, encontrou uma mulher transformada 🌅. A ansiedade havia dado lugar a um desejo fervente, nascido da liberdade e do respeito. Naquela noite, Amanda não esperou o convite. Ela o encontrou no quarto, tirando o paletó, e o empurrou gentilmente contra a parede. Os olhos dela queimavam com um encanto redescoberto ✨.</p>
+
+  <div class="fala">
+    <span class="quem">Amanda 🔥</span>
+    — Eu quero entrar na sua vida, Laio...
+  </div>
+
+  <div class="cena">
+    <span class="rotulo">A noite da reconexão ❄️🔥</span>
+    <p style="text-align:left;">O beijo que se seguiu não foi o beijo apressado e ansioso do passado; foi uma explosão de sensualidade e reconexão 💋. As mãos de Amanda percorreram o peito mais largo de Laio, sentindo a força que ele havia construído 💪. A atração não era uma escolha; era uma resposta física ao homem poderoso que ele se tornara.</p>
+    <p style="text-align:left;">Eles caíram na cama, e pela primeira vez em quinze anos, brincaram 🎭. Amanda tirou uma venda de seda da gaveta do criado-mudo e cobriu os olhos de Laio. Usou um cubo de gelo ❄️, traçando linhas gélidas pelo abdômen dele, seguidas pelo calor de sua língua 🔥. O contraste arrancou gemidos profundos. Laio virou o jogo, prendendo os pulsos dela acima da cabeça, enquanto explorava a umidade entre suas pernas. Os jogos sexuais se alternaram entre o controle e a submissão, uma dança onde os dois finalmente venciam ✨.</p>
+    <p style="text-align:left;">Deitados depois, o silêncio era quente, reconfortante e vivo 🕯️. Amanda aninhou a cabeça no peito dele, traçando círculos na pele.</p>
+  </div>
+
+  <div class="fala">
+    <span class="quem">Amanda 😌💋</span>
+    — Eu não sei quando foi a última vez que me senti assim... Tão livre. Tão sua.
+  </div>
+</section>
+
+<!-- ==================== CAP 3 ==================== -->
+<section class="chapter">
+  <div class="ch-label">Capítulo III</div>
+  <h2 class="ch-title">A Reconstrução Diária 🌅</h2>
+  <div class="divider"><span>❤️</span></div>
+
+  <p class="lead">A manhã seguinte à noite de paixão encontrou Laio acordado, observando Amanda dormir 🌙. O corpo dela estava relaxado, uma curva suave sob o lençol, mas a mente de Laio trabalhava. Ele sabia que uma noite incrível não apagava quinze anos de desgaste. Ele precisava <strong>parar de tratar o sintoma e resolver a causa</strong> 🩺. Uma noite de sexo era o sintoma sendo aliviado, mas se não descobrisse a verdadeira causa, nada mudaria a longo prazo.</p>
+
+  <p>Mentalmente, Laio fez uma análise completa do relacionamento 🔍. Mapeou cada vez que o desejo dela diminuiu, rastreando a semana exata em que isso havia começado 🗺️. Não foi quando os filhos nasceram, nem quando o trabalho ficou pesado. Foi na semana em que ele parou de liderar, quando começou a tratar o casamento como um contrato de convivência e a exigir sexo como se fosse uma conta a pagar. Ele percebeu que Amanda havia perdido a segurança e o respeito por ele, muito antes de perder a atração. E era essa causa raiz que ele precisava corrigir.</p>
+
+  <div class="principio">
+    <h3>Pare de tratar o sintoma, resolva a causa 🔍</h3>
+    <ul>
+      <li>Faça uma análise completa do relacionamento, mapeando cada vez que o desejo dela diminuiu 📉.</li>
+      <li>Diferencie desejo responsivo e desejo espontâneo — ela não iniciará até que o cérebro dela registre segurança e descanso 🧠.</li>
+      <li>Identifique se ela perdeu o respeito, a segurança ou a atração, e corrija apenas essa causa raiz 🎯.</li>
+    </ul>
+  </div>
+
+  <p>A partir daquele dia, Laio implementou mudanças sutis, mas devastadoras. Ele entendeu que o cérebro de Amanda funcionava diferente do dele. Ele passou a <strong>diferenciar entre desejo responsivo e desejo espontâneo</strong>, e parou de esperar que ela quisesse sexo do nada tanto quanto ele. O desejo feminino era responsivo; ela não iniciaria até que seu cérebro registrasse segurança e descanso profundo 🕊️.</p>
+
+  <p>Para reconstruir a ponte emocional que o sexo precisava atravessar, ele instituiu duas regras sagradas. A primeira era a <strong>Conexão Apaixonada</strong>: toda manhã, antes de saírem, ele a beijava por 5 a 10 segundos 💋. Um beijo de verdade, língua, calor, mãos na nuca. Não um selinho de casal apressado. Ele sentia o corpo de Amanda derreter, a ocitocina inundando o sistema dela 🧬, lembrando-a do que era a sensação de proximidade real.</p>
+
+  <p>A segunda regra era <strong>Desconectar-se e Conectar-se</strong>: toda noite, por 10 minutos ininterruptos, eles conversavam exclusivamente sobre o relacionamento amoroso 💬. Nada de filhos 👶, tarefas domésticas 🧹 ou logística 📋. Apenas eles dois ❤️. Naquela janela de tempo, o ressentimento antigo começou a ser substituído por uma ternura crua e vulnerável.</p>
+
+  <div class="principio">
+    <h3>Conexão Apaixonada 💋 &amp; Desconecte-se e Conecte-se 💬</h3>
+    <ul>
+      <li>Beije-a por 5 a 10 segundos todos os dias. Um beijo de verdade. Não um selinho. Isso libera ocitocina e lembra a ambos o que é a sensação de proximidade.</li>
+      <li>Tenha uma conversa diária de 10 minutos, sem interrupções, exclusivamente sobre seu relacionamento amoroso. Sem filhos. Sem tarefas domésticas. Sem logística. Apenas vocês dois.</li>
+      <li>Isso reconstrói a ponte emocional que o sexo precisa atravessar 🌉❤️.</li>
+    </ul>
+  </div>
+
+  <p>Laio também <strong>retomou seu papel como o homem que lidera</strong> 👑. Ele entendeu que liderar não era controle; era tornar a vida dela mais fácil para que ela pudesse relaxar e se reconectar com a própria feminilidade 🌸. Ele levava o lixo para fora sem que ela pedisse 🗑️. Travava as portas à noite 🔒. Resolvia problemas domésticos antes que ela sequer percebesse que existiam 🛠️. Ele <strong>antecipava as necessidades dela antes que ela as expressasse</strong>. Ele sabia que "ter que pedir" era o maior fator de desinteresse. Quando uma mulher precisa dizer ao marido o que fazer, ele se torna mais uma tarefa na lista, não um parceiro 🤝.</p>
+
+  <p>Ele <strong>começou a namorar sua esposa novamente</strong> como se estivesse tentando reconquistá-la 🌹. No momento em que ele parou de cortejá-la, anos atrás, o desejo sexual tinha começado a morrer.</p>
+
+  <p>O primeiro encontro surgiu numa sexta-feira 🥂. Laio planejou tudo. <strong>Nenhuma decisão foi exigida dela</strong>. Ele decidiu o horário ⏰, o restaurante 🍷, quem ficaria com as crianças 👶 e o carro que os levaria 🚗. Amanda sofria de uma fadiga decisória crônica; eliminar esse fardo foi mais atraente do que o próprio jantar ✨.</p>
+
+  <p>Quando chegaram ao restaurante, em vez de sentar de frente para ela — o que a faria se sentir entrevistada — Laio <strong>sentou-se fisicamente ao lado dela</strong>, ombro a ombro 🪑. A proximidade recriou um conforto físico íntimo, sem a pressão do contato visual através da mesa. As coxas se roçavam, os sussurros eram quentes contra a orelha dela 👂🔥.</p>
+
+  <p>No final da noite, na porta de casa, Laio a beijou demoradamente 💋. Mas <strong>o beijo não levou ao sexo</strong>. Ele se afastou, desejou boa noite 🌙 e foi dormir. Isso quebrou o padrão de que <em>"toque sempre significa pressão"</em>. Quando Amanda aprendeu que a intimidade nem sempre exigia penetração, seu corpo, que antes se retraia, começou a desejar o toque por pura saudade 😔❤️.</p>
+
+  <div class="principio">
+    <h3>Converse sobre o assunto: comunicação aberta 💬</h3>
+    <ul>
+      <li>Escolha um momento tranquilo e diga algo como: <em>"Ei, podemos conversar? Sinto falta de estar perto de você."</em></li>
+      <li>Use frases na primeira pessoa (<em>"Eu me sinto frustrado quando..."</em>) para evitar que a frase soe como uma acusação.</li>
+      <li>Espera cinco minutos antes de responder: a culpa vai te fazer entrar em pânico, o pânico vai te deixar na defensiva, e a defensiva destrói tudo ⏳.</li>
+      <li>Canalice a frustração em movimento muscular 🏋️: treinos liberam endorfinas que acalmam a mente e dissipam a energia acumulada.</li>
+    </ul>
+  </div>
+
+  <p>Uma noite, Amanda fez um comentário cortante sobre uma conta. O instinto de Laio foi retrucar, mas ele se lembrou: <strong>espere cinco minutos antes de responder</strong> ⏳. A culpa o faria entrar em pânico, o pânico o deixaria na defensiva, e a defensiva destruiria tudo. Ele respirou fundo e foi para a academia — transformou a frustração em movimento muscular 🏋️, o suor liberou endorfinas e acalmou sua mente. Quando voltou, tomou um banho 🚿 e encontrou Amanda na sala:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 💬❤️</span>
+    — Ei, podemos conversar? Sinto falta de estar perto de você. Eu me sinto frustrado quando nos distanciamos por causa de pequenas coisas, porque eu quero você perto de mim.
+  </div>
+
+  <p>Amanda ficou em silêncio por um momento, os olhos umedecendo 😢. Ela se abriu sobre como ainda sentia medo de voltar à dinâmica antiga. Compartilhar a perspectiva dele amenizou a tensão, e eles se abraçaram 🤗.</p>
+
+  <p>Foi então, com a causa raiz curada 🎯, o respeito restaurado 👑 e a segurança instaurada 🕊️, que o desejo responsivo de Amanda explodiu 💥. Uma noite de terça-feira, ela entrou no quarto enquanto Laio lia 📖. Ela estava usando apenas uma camisa dele, os cabelos soltos. Sem dizer uma palavra, ela tomou o livro de suas mãos, montou sobre o colo dele e o beijou com uma fome que ele não via desde os vinte anos 🔥💋.</p>
+
+  <div class="cena">
+    <span class="rotulo">A entrega 🎭🔥</span>
+    <p style="text-align:left;">O jogo de sedução se inverteu. Agora, era Amanda quem puxava seus cabelos, quem mordia seu lábio inferior, quem sussurrava palavras sujas em seu ouvido 👂🔥. A sensualidade deixou de ser uma cobrança para se tornar uma dança de entrega mútua 💃. Laio a possuía com a força de um homem que havia dominado a si mesmo, e ela o recebia com a uberdade de uma mulher que não precisava mais ter o controle de nada ✨.</p>
+    <p style="text-align:left;">O casamento de Laio e Amanda não foi apenas salvo; ele foi refundado. Na base de uma liderança amorosa 👑 e de uma comunicação autêntica 💬, o sexo deixou de ser um campo de batalha para se tornar o santuário mais profundo e ardente de suas vidas 🕯️.</p>
+  </div>
+</section>
+
+<!-- ==================== CAP 4 ==================== -->
+<section class="chapter">
+  <div class="ch-label">Capítulo IV</div>
+  <h2 class="ch-title">A Conexão à Distância 📞</h2>
+  <div class="divider"><span>🌙</span></div>
+
+  <p class="lead">A transformação no casamento de Laio e Amanda era evidente, mas a vida real continuava a testá-los 🌍. Três meses depois da virada, Laio foi obrigado a fazer uma viagem de negócios de dez dias ✈️. No passado, uma separação física como essa significaria distância emocional, mensagens frias e um retorno a um lar gélido ❄️. Dessa vez, Laio estava preparado. Ele sabia que <strong>manter a chama acesa durante a separação física era crucial</strong> — uma simples chamada de 15 minutos podia transformar a saudade em preliminares, em vez de frustração 🔥📞.</p>
+
+  <div class="principio">
+    <h3>Por que o sexo por telefone funciona 📞✨</h3>
+    <ul>
+      <li>Mantém a chama acesa durante a separação física — a saudade vira preliminares, não frustração 🔥.</li>
+      <li>Cria expectativa e imaginação: o cérebro não separa completamente a fantasia vívida da memória real 🧠 — ela chegará já parcialmente excitada.</li>
+      <li>Aprofunda a intimidade emocional através da voz: ouvir a voz do ente querido libera ocitocina 🧬, como um abraço.</li>
+      <li>Mantém a novidade e previne a habituação: a plataforma diferente desencadeia a liberação de dopamina 💉✨.</li>
+      <li>Funciona como ferramenta adaptativa para as interrupções da vida: viagens ✈️, doenças 🤒 ou filhos 👶 não podem impedir a intimidade.</li>
+    </ul>
+  </div>
+
+  <p>A viagem também era a oportunidade perfeita para <strong>incentivar a comunicação sexual aberta</strong> 💬. Falar coisas picantes os forçaria a dizer em voz alta o que desejavam, uma habilidade que se transferiria direto para o quarto quando ele voltasse. Laio sabia que o cérebro não separa completamente a fantasia vívida da memória real; ao criar <strong>expectativa e imaginação</strong>, Amanda chegaria ao seu retorno já parcialmente excitada ✨.</p>
+
+  <p>Na terça-feira à noite, Laio ligou do hotel 🏨. Ele não deixou a chamada rolar ao acaso. A <strong>espontaneidade era emocionante, mas a previsibilidade construía conforto a longo prazo</strong>. Agendar um horário garantia que ambos estivessem disponíveis e relaxados. Uma ligação regular na terça-feira à noite transmitia segurança, sem ser entediante, desde que o conteúdo fosse interessante 🔥.</p>
+
+  <p>Quando Amanda atendeu, Laio não correu para o assunto. Ele primeiro <strong>ancorou a chamada em segurança emocional</strong> 🕊️. Ele sabia que ela não conseguiria se excitar se o cérebro ainda estivesse verificando se estava segura com ele.</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😌📞</span>
+    — Como foi o seu dia, meu bem? As crianças dormiram bem?
+  </div>
+
+  <p>Amanda suspirou aliviada ao ouvi-lo. Conversaram por alguns minutos sobre o dia. Só então, com a conexão segura estabelecida, Laio mudou o tom. Ele pediu como um <strong>líder confiante e sexy</strong>, não como um aluno nervoso:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😏🔥</span>
+    — Ei... quer aprontar um pouco comigo hoje à noite?
+  </div>
+
+  <p>O convite era suave, mas firme, dando a ela a escolha. O consentimento entusiasmado não era apenas um clichê; fazia ela se sentir mais segura, mais excitada, mais relaxada e muito mais a fim 💋.</p>
+
+  <div class="fala">
+    <span class="quem">Amanda 😊🔥</span>
+    — Eu quero.
+  </div>
+
+  <div class="cena">
+    <span class="rotulo">A cadeira de comando 👑📞</span>
+    <p style="text-align:left;">Laio se ajeitou na poltrona do hotel, o dispositivo angulado do peito em direção ao rosto para que ela visse sua linguagem corporal.</p>
+  </div>
+
+  <div class="fala">
+    <span class="quem">Laio 👑🔥</span>
+    — Quero que você prepare o ambiente. Trancou a porta? 🔒 Luzes baixas? 🕯️ Posição confortável?
+  </div>
+
+  <div class="fala">
+    <span class="quem">Amanda 😌🌙</span>
+    — Estou na nossa cama... A luz do abajur está acesa. Estou de camisola.
+  </div>
+
+  <div class="fala">
+    <span class="quem">Laio 😏</span>
+    — Perfeito. Agora, eu vou liderar. E você só precisa seguir minha voz. Na cadeira de comando: sente na cama, costas retas, ombros relaxados, pernas confortavelmente afastadas. Olhe para mim. Deixe-me guiá-la... e apenas siga minha voz. Isso, abra-se para mim e passe as mãos lentamente sobre sua vagina 🤲.
+  </div>
+
+  <p>A respiração de Amanda falhou do outro lado da linha 💨. Então Laio começou a <strong>liderar a experiência com a voz</strong> 🎙️. Ele não sussurrou o tempo todo — isso dava a impressão de que estava lendo uma história para dormir. Ele <strong>usou sua voz natural, mas variou-a</strong>: um tom grave e rouco aqui, uma pausa ofegante ali, uma frase normal no meio.</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🔥🎙️</span>
+    — Eu te pressiono contra a parede 🧱, inclino seu queixo para cima e deslizo meus lábios lentamente pelo seu pescoço... você consegue sentir como minha respiração está quente? 💨
+  </div>
+
+  <p>Um gemido suave veio do outro lado 😳. Mas Laio notou que ela estava em silêncio além disso. O silêncio dela não significava que estivesse gostando; geralmente significava que não sabia o que dizer. Então ele <strong>usou perguntas para criar uma conexão real</strong> 💬, adaptando ao estilo dela. Amanda era mais tímida, então começou com perguntas mais suaves:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😌</span>
+    — O que você faria se eu estivesse aí?
+  </div>
+
+  <div class="fala">
+    <span class="quem">Amanda 😳</span>
+    — Eu... puxaria seu cabelo.
+  </div>
+
+  <div class="fala">
+    <span class="quem">Laio 🔥</span>
+    — Isso... E depois? Me conta como você está se tocando. Descreve pra mim.
+  </div>
+
+  <p>A respiração de Amanda acelerou 💨. Ela começou a falar, hesitante no início, mas ganhando confiança:</p>
+
+  <div class="fala">
+    <span class="quem">Amanda 😮‍💨</span>
+    — Estou passando a mão na coxa... subindo devagar...
+  </div>
+
+  <div class="fala">
+    <span class="quem">Laio 😏</span>
+    — Quão excitada você está para mim? Você prefere meus dedos ou minha língua primeiro?
+  </div>
+
+  <div class="fala">
+    <span class="quem">Amanda 🔥</span>
+    — Muito... Estou molhada, Laio. Língua.
+  </div>
+
+  <p>Laio <strong>criou cenários em vez de apenas falar</strong> 🎭. Não estava apenas conversando; estava construindo um mundo 🌍:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🎭🔥</span>
+    — Imagine que eu acabei de chegar depois de um longo dia... Você está usando apenas aquela calcinha de renda preta, me esperando na cama 🛏️. Eu entro no quarto, fecho a porta 🚪, e te olho daquele jeito que faz você arquear as costas sem nem me tocar... Estou deslizando minha mão para baixo... pela sua cintura, pelo quadril... Sua pele é tão macia aqui... Eu passo minha língua lentamente, saboreando você, e isso está me enlouquecendo 💋.
+  </div>
+
+  <p>Ele deixou que ela ajudasse a "escrever a página" da fantasia 📖, porque criar fantasias eróticas em conjunto fortalecia muito o vínculo ❤️. E <strong>estimulou os sentidos dela</strong> ✨: mesmo sem contato físico, o cérebro reagia ao tom de voz, à respiração 💨, à emoção, à vulnerabilidade. Ele emitiu um gemido grave, longo, que vibrou pelo telefone 🎵. Depois um suspiro, a respiração mais fundo.</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🎙️🔥</span>
+    — Toque seus mamilos para mim... lentamente, em círculos. Sinta como ficam durinhos quando eu falo assim com você...
+  </div>
+
+  <p>Como estavam em chamada de vídeo 📱, ele <strong>usou os recursos visuais a seu favor</strong>. Aproximou a câmera do próprio peito, mostrando a tensão nos músculos 💪, a leve camada de suor 💦.</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😏📱</span>
+    — Olhe o que você faz comigo... Tudo isso é por sua causa. Você está tão linda com as costas arqueadas assim, a bunda empinada só para mim 🔥.
+  </div>
+
+  <p>O <strong>cuidado emocional pós-tratamento era fundamental</strong> ❤️. Quando ambos chegaram ao clímax — os gemidos de Amanda ecoando pelo telefone enquanto seu corpo tremia, e Laio seguindo-a logo depois, o nome dela arrancado de seus lábios 😮‍💨 — ele não fez aquele "legal... tchau". Isso era o que amadores faziam. Ele era um amante. Um parceiro. Um homem de verdade 👑.</p>
+
+  <div class="fala">
+    <span class="quem">Laio 😮‍💨❤️</span>
+    — Nossa... eu realmente precisava disso. Caramba, você é incrível. Mal consigo me mexer agora. Queria estar aí para te abraçar depois disso 🤗... Mas isso foi incrível.
+  </div>
+
+  <p>Pequenos comentários que reconheciam o quão incrível foi a experiência a fizeram sorrir 😊. Então, ele <strong>fechou o negócio como um cavalheiro</strong>, não como um tarado 🎩:</p>
+
+  <div class="fala">
+    <span class="quem">Laio 🎩😌</span>
+    — Aliás, vou apagar a gravação dessa chamada agora. Ela já está gravada na minha memória 🧠✨. Como foi para você, meu bem? Bom, durma bem, linda... se conseguir depois disso 🌙. A gente se fala amanhã, no mesmo horário para a segunda rodada? 😏
+  </div>
+
+  <div class="fala">
+    <span class="quem">Amanda 😊💋</span>
+    — Foi a coisa mais sensual que eu já fiz na vida.
+  </div>
+
+  <p>A risadinha dele ao desligar a deixou sorrindo ao fechar o telefone 😊. Quando Laio voltou da viagem, dez dias depois, Amanda o esperava na porta com a calcinha de renda preta que ele havia descrito na primeira chamada 🖤. O cérebro dela não separava a fantasia vívida da memória real; ela já estava excitada havia dias 🔥. O repertório erótico deles havia se ampliado exponencialmente 📚, e a confiança sexual de Laio transbordava 👑.</p>
+
+  <blockquote>Viagens, doenças ou filhos não podem impedir a intimidade — quando você tem uma opção remota à disposição 📞🔥</blockquote>
+</section>
+
+<!-- ==================== EPÍLOGO ==================== -->
+<section class="chapter">
+  <div class="ch-label">Epílogo</div>
+  <h2 class="ch-title">A Chama que Não Morre Mais 🔥</h2>
+  <div class="divider"><span>❤️‍🔥</span></div>
+
+  <p class="lead">A cama não era mais um campo gelado ❄️🚫. Era um santuário de jogo 🎭, entrega ✨ e paixão renovada ❤️‍🔥. E toda terça-feira 🗓️, não importava onde estivessem 🌍, eles sabiam que aquela cadeira de comando os esperava — a voz dele guiando 🎙️, o corpo dela respondendo 😮‍💨, e a chama de quinze anos de casamento queimando mais viva do que nunca 🔥❤️.</p>
+
+  <blockquote>A atração não é uma escolha. Você precisa se tornar o homem que chama a atenção das outras mulheres 👑🔥</blockquote>
+</section>
+
+</main>
+
+<div class="fim">
+  <div class="r">Fim ❤️‍🔥</div>
+  <div class="assinatura">Laio &amp; Amanda — quinze anos, uma chama eterna 🔥💋</div>
+</div>
+
+<footer>
+  Feito com <span class="cor">❤️</span> para reacender paixões — O Despertar do Desejo
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== barra de progresso ===== */
+  var bar = document.getElementById('progress');
+  function updateBar(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateBar, {passive:true});
+  updateBar();
+
+  /* ===== revelar capítulos ===== */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.08});
+  document.querySelectorAll('section.chapter').forEach(function(s){ io.observe(s); });
+
+  /* ===== brasas / faíscas subindo ===== */
+  var canvas = document.getElementById('embers');
+  var ctx = canvas.getContext('2d');
+  var W, H, embers = [];
+  /* menos partículas em telas pequenas = mais performance */
+  var EMBER_COUNT = window.innerWidth < 480 ? 18 : (window.innerWidth < 768 ? 26 : (window.innerWidth < 1024 ? 34 : 42));
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makeEmber(init){
+    return {
+      x: Math.random() * W,
+      y: init ? Math.random() * H : H + 20,
+      r: Math.random() * 2.2 + 0.7,
+      vy: Math.random() * 0.55 + 0.18,
+      vx: (Math.random() - 0.5) * 0.35,
+      a: Math.random() * 0.55 + 0.18,
+      hue: Math.random() < 0.55 ? 12 : 38, /* vermelho-fogo ou ouro */
+      flick: Math.random() * Math.PI * 2,
+      fs: Math.random() * 0.08 + 0.02
+    };
+  }
+  for(var i = 0; i < EMBER_COUNT; i++) embers.push(makeEmber(true));
+
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < embers.length; i++){
+      var e = embers[i];
+      e.y -= e.vy;
+      e.x += e.vx + Math.sin(e.y * 0.012) * 0.22;
+      e.flick += e.fs;
+      var alpha = e.a * (0.65 + 0.35 * Math.sin(e.flick));
+      if(e.y < -20 || e.x < -30 || e.x > W + 30){ embers[i] = makeEmber(false); continue; }
+      var g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
+      g.addColorStop(0, 'hsla(' + e.hue + ',90%,62%,' + alpha + ')');
+      g.addColorStop(1, 'hsla(' + e.hue + ',90%,50%,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
